@@ -1,0 +1,280 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 300px;
+  max-width: 420px;
+  margin: 0;
+  color: #202124;
+  background: #f6f7f9;
+  font: 14px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+header p {
+  margin-top: 3px;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+#status {
+  flex: 0 0 auto;
+  padding: 3px 7px;
+  border-radius: 999px;
+  color: #5f6368;
+  background: #eef0f3;
+  font-size: 12px;
+}
+
+nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 12px 14px 8px;
+}
+
+button {
+  min-height: 34px;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  color: #24292f;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+button.active {
+  border-color: #d33a31;
+  color: #d33a31;
+  background: #fff7f6;
+}
+
+button.primary {
+  border-color: #d33a31;
+  color: #ffffff;
+  background: #d33a31;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+main {
+  padding: 0 14px 14px;
+}
+
+details,
+.panel-block {
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+}
+
+label span {
+  display: block;
+  margin-bottom: 4px;
+  color: #4b5563;
+  font-size: 12px;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  padding: 8px;
+  color: #202124;
+  background: #ffffff;
+  font: inherit;
+}
+
+input[type="range"] {
+  padding: 0;
+  accent-color: #d33a31;
+}
+
+label strong {
+  display: block;
+  margin-top: 4px;
+  color: #4b5563;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.inline-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.inline-option input {
+  width: auto;
+}
+
+.inline-option span {
+  margin: 0;
+}
+
+textarea {
+  resize: vertical;
+}
+
+h2 {
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+
+.panel-block p {
+  color: #5f6368;
+  font-size: 13px;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.progress-box {
+  margin-top: 12px;
+}
+
+.progress-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  color: #4b5563;
+  font-size: 12px;
+}
+
+progress {
+  width: 100%;
+  height: 10px;
+  accent-color: #d33a31;
+}
+
+.result {
+  margin-top: 10px;
+  padding: 9px;
+  border-radius: 6px;
+  color: #4b5563;
+  background: #f3f4f6;
+  font-size: 13px;
+}
+
+.selected-notes {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.selected-note {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 28px;
+  gap: 8px;
+  align-items: center;
+  padding: 7px;
+  border: 1px solid #e5e7eb;
+  border-radius: 7px;
+  background: #ffffff;
+}
+
+.upload-record {
+  grid-template-columns: 22px minmax(0, 1fr);
+  cursor: pointer;
+}
+
+.upload-record.is-active {
+  border-color: #ef4444;
+  background: #fff7f7;
+}
+
+.upload-record-toolbar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.upload-record-toolbar span {
+  margin-right: auto;
+}
+
+.upload-record-toolbar button {
+  min-height: 26px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.selected-note img {
+  width: 42px;
+  height: 42px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: #f3f4f6;
+}
+
+.selected-note-title {
+  overflow: hidden;
+  color: #202124;
+  font-size: 13px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.selected-note-meta {
+  overflow: hidden;
+  color: #6b7280;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.remove-note {
+  width: 28px;
+  min-height: 28px;
+  padding: 0;
+  border-radius: 999px;
+  color: #6b7280;
+  font-size: 18px;
+  line-height: 1;
+}

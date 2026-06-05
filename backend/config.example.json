@@ -1,0 +1,14 @@
+{
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8766
+  },
+  "feishu": {
+    "app_id": "cli_xxx",
+    "app_secret": "xxx",
+    "app_token": "EQWWbPpGBaPEdXsUreKcWbH7nVg",
+    "table_id": "tblTPtfTPH2fDaBo",
+    "view_id": "vewOO7Jtjm",
+    "cover_mode": "attachment"
+  }
+}

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <title>小红书采集上传</title>
+    <link rel="stylesheet" href="sidepanel.css">
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>小红书助手</h1>
+        <p>采集到飞书，多维表格里继续处理</p>
+      </div>
+      <span id="status">检查中</span>
+    </header>
+
+    <nav aria-label="功能导航">
+      <button id="collectTab" class="active" type="button">采集</button>
+      <button id="uploadTab" type="button">上传</button>
+    </nav>
+
+    <main>
+      <details id="configBox">
+        <summary>飞书配置</summary>
+        <label>
+          <span>App ID</span>
+          <input id="appId" autocomplete="off" placeholder="cli_xxx">
+        </label>
+        <label>
+          <span>App Secret</span>
+          <input id="appSecret" autocomplete="off" type="password" placeholder="输入飞书应用密钥">
+        </label>
+        <label>
+          <span>多维表格地址</span>
+          <textarea id="baseUrl" rows="3" placeholder="https://my.feishu.cn/base/..."></textarea>
+        </label>
+        <button id="saveConfigBtn" type="button">保存配置</button>
+      </details>
+
+      <section id="collectPanel">
+        <section class="panel-block">
+          <h2>页面选择</h2>
+          <p>小红书页面里的每条笔记下方会出现“采集此笔记”勾选框，只会采集已勾选的笔记。</p>
+          <div class="actions">
+            <button id="clearSelectedBtn" type="button">清空勾选</button>
+            <button id="collectSelectedBtn" class="primary" type="button">采集已勾选</button>
+          </div>
+          <div id="progressBox" class="progress-box" hidden>
+            <div class="progress-row">
+              <span id="progressText">准备采集</span>
+              <span id="progressCount">0/0</span>
+            </div>
+            <progress id="collectProgress" value="0" max="1"></progress>
+          </div>
+          <div id="selectedNotes" class="selected-notes"></div>
+          <div id="result" class="result">等待选择笔记</div>
+        </section>
+      </section>
+
+      <section id="uploadPanel" hidden>
+        <section class="panel-block">
+          <h2>上传</h2>
+          <p>从飞书读取待上传内容，按“小红书账号”筛选，自动填充当前小红书发布页。</p>
+          <label>
+            <span>发布类型</span>
+            <select id="uploadType">
+              <option value="image">图文笔记</option>
+              <option value="video">视频笔记</option>
+            </select>
+          </label>
+          <label>
+            <span>小红书账号</span>
+            <select id="uploadAccount"></select>
+          </label>
+          <div class="actions">
+            <button id="loadUploadBtn" type="button">读取记录</button>
+            <button id="fillUploadBtn" class="primary" type="button">一键上传发布</button>
+          </div>
+          <label>
+            <span>批量间隔（秒）</span>
+            <input id="uploadInterval" type="range" min="30" max="120" step="5" value="30">
+            <strong id="uploadIntervalValue">30 秒</strong>
+          </label>
+          <label class="inline-option">
+            <input id="autoAiContent" type="checkbox">
+            <span>AI内容生成</span>
+          </label>
+          <label class="inline-option">
+            <input id="autoAddProduct" type="checkbox" checked>
+            <span>自动添加商品</span>
+          </label>
+          <div class="actions">
+            <button id="batchFillBtn" type="button">批量上传发布</button>
+            <button id="stopBatchBtn" type="button">停止批量</button>
+          </div>
+          <div id="uploadRecords" class="selected-notes"></div>
+          <div id="uploadResult" class="result">等待读取飞书记录</div>
+        </section>
+      </section>
+    </main>
+
+    <script src="sidepanel.js"></script>
+  </body>
+</html>
